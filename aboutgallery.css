@@ -171,11 +171,13 @@ html {
 .locator-title {
   text-align: center;
   margin: 40px 16px 8px;
+  color: #0000E0;
 }
 
 .locator-subtitle {
   text-align: center;
   margin: 0 16px 24px;
+  color: #0000E0;
 }
 
 .locator {
@@ -226,3 +228,14 @@ html {
 
 .store-list strong { display: block; }
 .store-list span { font-size: 0.9rem; }
+
+.site-footer {
+  text-align: center;
+  font-size: small;
+  padding: 16px;
+  color: #1f1a3d;
+}
+
+.contact {
+  text-align: center;
+}
