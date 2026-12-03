@@ -169,3 +169,23 @@ h1 {
 html {
   scroll-behavior: smooth;
 }
+
+.band {
+  padding: 3rem 1.5rem;
+  border-top: 6px solid var(--line);
+  background: var(--bg);
+}
+
+.quiz-label {
+  display: inline-block;
+  padding: .25rem .75rem;
+  font-size: .8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+  background: var(--line);
+}
+
+.band-preference { --bg: #ddffff; --line: #3f03f1; }
+.band-trivia     { --bg: #cfd8ea; --line: #14213d; }
+.band-playstyle  { --bg: #cfe9e4; --line: #0b7a6b; }
