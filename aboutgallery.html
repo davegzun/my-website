@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Card Play | Gallery</title>
     <link rel="stylesheet" href="aboutgallery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 
@@ -61,6 +62,14 @@
 <div class="right-game-for-you">
 <img class="card-art" src="multiple-cards.webp" alt="multiple card backs">
 <p class="paragraph">there are many other TCG's that are being played that I couldn't include. But that doesn't mean that they're not good. You can always find the one that speaks to you, and find a good connection to other people. So why not try a Trading card game out? you just might learn that it might be your next step in life. </p>
+</div>
+
+<h2 class="locator-title">Find a local game store</h2>
+<p class="locator-subtitle">Select a store in the list or tap a pin on the map.</p>
+
+<div class="locator">
+  <div id="map" role="application" aria-label="Map of local game stores"></div>
+  <ul class="store-list" id="store-list"></ul>
 </div>
 
 <a href="#top" class="back-to-top">Back to top ↑</a>

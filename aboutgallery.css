@@ -167,3 +167,62 @@ nav a[aria-current="page"]::after {
 html {
   scroll-behavior: smooth;
 }
+
+.locator-title {
+  text-align: center;
+  margin: 40px 16px 8px;
+}
+
+.locator-subtitle {
+  text-align: center;
+  margin: 0 16px 24px;
+}
+
+.locator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+}
+
+#map {
+  flex: 2 1 400px;
+  height: 480px;
+  border-radius: 6px;
+  border: 2px solid #1f1a3d;
+}
+
+.store-list {
+  flex: 1 1 260px;
+  max-height: 480px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.store-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  font: inherit;
+  color: #E6D9D2;
+  background-color: #1f1a3d;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.store-list button:hover,
+.store-list button:focus-visible {
+  background-color: #342c6b;
+  color: #ff9fc0;
+}
+
+.store-list strong { display: block; }
+.store-list span { font-size: 0.9rem; }
