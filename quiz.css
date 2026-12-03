@@ -189,3 +189,10 @@ html {
 .band-preference { --bg: #ddffff; --line: #3f03f1; }
 .band-trivia     { --bg: #cfd8ea; --line: #14213d; }
 .band-playstyle  { --bg: #cfe9e4; --line: #0b7a6b; }
+
+.site-footer {
+  text-align: center;
+  font-size: small;
+  padding: 16px;
+  color: #1f1a3d;
+}
