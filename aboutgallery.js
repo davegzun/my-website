@@ -59,3 +59,77 @@ stores.forEach((store, i) => {
 });
 
 map.fitBounds(L.featureGroup(markers).getBounds().pad(0.2));
+
+(function () {
+  const images = Array.from(document.querySelectorAll(".card-art"));
+  if (images.length === 0) return;
+
+  const box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Image viewer");
+  box.hidden = true;
+  box.innerHTML =
+    '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
+    '<button type="button" class="lb-prev" aria-label="Previous image">&#8249;</button>' +
+    '<figure class="lb-figure">' +
+      '<img class="lb-img" src="" alt="">' +
+      '<figcaption class="lb-caption"></figcaption>' +
+    '</figure>' +
+    '<button type="button" class="lb-next" aria-label="Next image">&#8250;</button>';
+  document.body.appendChild(box);
+
+  const lbImg = box.querySelector(".lb-img");
+  const lbCaption = box.querySelector(".lb-caption");
+  let current = 0;
+  let lastFocused = null;
+
+  function show(index) {
+    current = (index + images.length) % images.length;
+    const img = images[current];
+    const text = img.closest(".right-game-for-you").querySelector(".paragraph");
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = text ? text.textContent.trim() : img.alt;
+  }
+
+  function open(index) {
+    lastFocused = document.activeElement;
+    show(index);
+    box.hidden = false;
+    box.querySelector(".lb-close").focus();
+  }
+
+  function close() {
+    box.hidden = true;
+    if (lastFocused) lastFocused.focus();
+  }
+
+  images.forEach(function (img, index) {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.addEventListener("click", function () { open(index); });
+    img.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open(index);
+      }
+    });
+  });
+
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", function () { show(current - 1); });
+  box.querySelector(".lb-next").addEventListener("click", function () { show(current + 1); });
+
+  box.addEventListener("click", function (e) {
+    if (e.target === box) close();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+})();
